@@ -23,6 +23,7 @@ ynh_script_progression "Installing $app..."
 pushd $install_dir/src/
   python3 -m venv venv
   source venv/bin/activate
+  ynh_hide_warnings venv/bin/pip3 install pyyaml
   ynh_hide_warnings venv/bin/pip3 install -r requirements.txt
 popd
 
