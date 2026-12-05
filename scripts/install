@@ -16,9 +16,9 @@ ynh_script_progression "Setting up source files..."
 ynh_setup_source --dest_dir="$install_dir"
 
 #=================================================
-# UPGRADE APP
+# INSTALLING APP
 #=================================================
-ynh_script_progression "Upgrading $app..."
+ynh_script_progression "Installing $app..."
 
 pushd $install_dir/src/
   python3 -m venv venv
@@ -26,8 +26,8 @@ pushd $install_dir/src/
   ynh_hide_warnings venv/bin/pip3 install -r requirements.txt
 popd
 
-ynh_hide_warnings ynh_exec_as_app $install_dir/venv/bin/python3 wgdashboard.py start
-ynh_hide_warnings ynh_exec_as_app $install_dir/venv/bin/python3 wgdashboard.py stop
+ynh_hide_warnings ynh_exec_as_app $install_dir/src/venv/bin/python3 wgdashboard.py start
+ynh_hide_warnings ynh_exec_as_app $install_dir/src/venv/bin/python3 wgdashboard.py stop
 
 #=================================================
 # APP INITIAL CONFIGURATION
