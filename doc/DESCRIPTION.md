@@ -1,1 +1,1 @@
-This is a dummy description of this app features
+WGDashboard is a simple and easy-to-use dashboard to manage your WireGuard & AmneziaWG VPN Server(s).
