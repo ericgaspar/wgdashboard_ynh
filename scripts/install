@@ -28,8 +28,8 @@ popd
 
 chown -R "$app:" "$install_dir"
 
-ynh_hide_warnings ynh_exec_as_app $install_dir/src/venv/bin/python3 wgdashboard.py start
-ynh_hide_warnings ynh_exec_as_app $install_dir/src/venv/bin/python3 wgdashboard.py stop
+#ynh_hide_warnings ynh_exec_as_app $install_dir/src/venv/bin/python3 wgdashboard.py start
+#ynh_hide_warnings ynh_exec_as_app $install_dir/src/venv/bin/python3 wgdashboard.py stop
 
 #=================================================
 # APP INITIAL CONFIGURATION
