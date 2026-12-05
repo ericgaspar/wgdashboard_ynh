@@ -1,15 +1,19 @@
 [Unit]
-Description=Small description of the service
-After=network.target
+Description=GDashboard: WireGuard web dashboard
+After=network-online.target wg-quick@wg0.service
+Wants=network-online.target
+Requires=wg-quick@wg0.service
 
 [Service]
-Type=simple
+Type=forking
 User=__APP__
 Group=__APP__
-WorkingDirectory=__INSTALL_DIR__/
-ExecStart=__INSTALL_DIR__/script
-StandardOutput=append:/var/log/__APP__/__APP__.log
-StandardError=inherit
+WorkingDirectory=__INSTALL_DIR__/src
+ExecStart=__INSTALL_DIR__/src/venv/bin/python3 __INSTALL_DIR__/src/wgdashboard.py start
+ExecStop=__INSTALL_DIR__/src/venv/bin/python3 __INSTALL_DIR__/src/wgdashboard.py stop
+ExecReload=__INSTALL_DIR__/src/venv/bin/python3 __INSTALL_DIR__/src/wgdashboard.py restart
+PIDFile=__INSTALL_DIR__/src/gunicorn.pid
+Restart=on-failure
 
 ### Depending on specificities of your service/app, you may need to tweak these
 ### .. but this should be a good baseline
